@@ -4,44 +4,12 @@ import { WhiteboardItem, WhiteboardItemType } from "../lib/item";
 import { DrawingContext } from "../lib/types";
 import { rectsIntersect } from "../lib/geometry";
 import { drawDottedBackground } from "../lib/background";
-import { RESIZE_HANDLE_SIZE, roundedRectPath } from "../lib/canvas";
-
-/**
- * Padding (in canvas pixels) added around an item's bounding box when drawing
- * its hover/selection box. It gives the box a bit of breathing room, and covers
- * the few pixels by which the sketchy (Rough.js) strokes wobble outside of the
- * exact geometry they are drawn from. Being expressed in canvas pixels, it
- * stays visually constant at any zoom level — just like that wobble.
- */
-const BOX_PADDING = 4;
-
-/** Corner radius of the boxes, matching the `--sw-radius-sm` token. */
-const BOX_RADIUS = 6;
-
-/** Thickness of the box outline, in canvas pixels. */
-const BOX_LINE_WIDTH = 1.5;
-
-/**
- * A wider, very transparent stroke drawn under the selection outline: it lifts
- * the box off busy content the same way the floating panels use a soft shadow.
- */
-const BOX_HALO_LINE_WIDTH = 5;
-const BOX_HALO_ALPHA = 0.14;
-
-/** Opacity of the hover box, which stays quieter than the selection. */
-const HOVER_ALPHA = 0.4;
-
-/** Fill of an idle resize handle. */
-const HANDLE_FILL = "#fff";
-
-/** Corner radius of the resize handles, in canvas pixels. */
-const HANDLE_RADIUS = 2.5;
-
-/** How much a hovered resize handle grows, in canvas pixels. */
-const HANDLE_HOVER_GROWTH = 2;
-
-/** Accent color used when the `--sw-accent` token cannot be resolved. */
-const DEFAULT_ACCENT = "#135aa0";
+import {
+  drawSelectionOverlays,
+  drawItemFrame,
+  drawResizeHandles,
+  resolveAccentColor,
+} from "../lib/selectionOverlay";
 
 /**
  * The slice of the whiteboard that the renderer needs.
@@ -74,11 +42,21 @@ export interface RendererHost {
  * Multiple {@link draw} calls within the same animation frame collapse into a
  * single render (CPU optimization), and items whose bounding box lies entirely
  * outside the viewport are skipped (viewport culling).
+ *
+ * The selection/hover frames and resize handles are painted by the shared
+ * {@link drawSelectionOverlays} helper through the exact same coordinate
+ * mapping as the items, so they stay aligned at every zoom and pan — and the
+ * export controller reuses the very same helper for its PNGs.
  */
 export class CanvasRenderer {
   // Used to coalesce redraws into a single render per frame.
   private scheduled = false;
   private rafId = 0;
+
+  // Number of actual synchronous `render()` passes since construction. This is
+  // an observable counter for probes/tests verifying that burst redraws
+  // collapse and that interaction rounds do not multiply draws.
+  private renderCount = 0;
 
   constructor(private readonly host: RendererHost) {}
 
@@ -120,6 +98,13 @@ export class CanvasRenderer {
   }
 
   /**
+   * How many actual renders have been performed (including `flush` passes).
+   */
+  public getRenderCount(): number {
+    return this.renderCount;
+  }
+
+  /**
    * Build a drawing context (2D context + Rough canvas + coordinates) for the
    * on-screen canvas.
    */
@@ -129,6 +114,9 @@ export class CanvasRenderer {
     if (!canvas || !context) {
       throw new Error("Canvas not found");
     }
+    // A fresh RoughCanvas per render keeps the seeded sketch jitter identical
+    // between redraws (the seed restarts every pass), so static frames do not
+    // flicker while the coalesced render loop runs.
     const roughCanvas = rough.canvas(canvas, { options: { seed: 42 } });
     return {
       canvas: context,
@@ -142,14 +130,14 @@ export class CanvasRenderer {
    * the canvas follows the same `--sw-accent` token as the surrounding UI.
    */
   private getAccentColor(canvas: HTMLCanvasElement): string {
-    const accent = getComputedStyle(canvas)
-      .getPropertyValue("--sw-accent")
-      .trim();
-    return accent || DEFAULT_ACCENT;
+    return resolveAccentColor(canvas);
   }
 
   /**
    * Draw the bounding box (and, when resizable, the resize handles) of an item.
+   *
+   * Kept as the public, context-targeted entry point used by the component
+   * bridge; the main render path goes through {@link drawSelectionOverlays}.
    *
    * @param context The 2D context to draw on.
    * @param item The item to outline.
@@ -162,105 +150,18 @@ export class CanvasRenderer {
     boxColor?: string,
     isResizable = false
   ): void {
-    this.drawBox(context, item, {
-      color: boxColor ?? this.getAccentColor(context.canvas),
-      halo: true,
-      handles: isResizable,
-    });
-  }
-
-  /**
-   * Draw an item's box, either as the (loud) selection or as the (quiet) hover
-   * highlight. The box is rounded like the rest of the UI, sits slightly away
-   * from the item, and is aligned on half pixels so its thin outline stays
-   * crisp.
-   */
-  private drawBox(
-    context: CanvasRenderingContext2D,
-    item: WhiteboardItem<WhiteboardItemType>,
-    options: {
-      color: string;
-      alpha?: number;
-      halo?: boolean;
-      handles?: boolean;
-    }
-  ): void {
-    const boundingRect = item.getBoundingBox();
-    if (!boundingRect) {
-      return;
-    }
-
     const coords = this.host.getCoordsContext();
-    const { x, y, width, height } = boundingRect;
-    const { x: coordX, y: coordY } = coords.convertToCanvas(x, y);
-    const zoom = coords.getZoom();
-
-    const left = Math.round(coordX - BOX_PADDING) + 0.5;
-    const top = Math.round(coordY - BOX_PADDING) + 0.5;
-    const right = Math.round(coordX + width * zoom + BOX_PADDING) + 0.5;
-    const bottom = Math.round(coordY + height * zoom + BOX_PADDING) + 0.5;
-
-    context.save();
-    context.strokeStyle = options.color;
-    roundedRectPath(context, left, top, right - left, bottom - top, BOX_RADIUS);
-    if (options.halo) {
-      context.globalAlpha = BOX_HALO_ALPHA;
-      context.lineWidth = BOX_HALO_LINE_WIDTH;
-      context.stroke();
-    }
-    context.globalAlpha = options.alpha ?? 1;
-    context.lineWidth = BOX_LINE_WIDTH;
-    context.stroke();
-    context.restore();
-
-    if (options.handles) {
-      this.drawResizeHandles(context, item, options.color);
-    }
-  }
-
-  /**
-   * Draw the resize handles of an item: rounded squares that sit on top of the
-   * content with a soft shadow, and that fill up with the accent color when the
-   * pointer is over them.
-   */
-  private drawResizeHandles(
-    context: CanvasRenderingContext2D,
-    item: WhiteboardItem<WhiteboardItemType>,
-    color: string
-  ): void {
-    const coords = this.host.getCoordsContext();
-    const hoveredHandle = this.host.getHoveredResizeHandle();
-
-    context.save();
-    item.getResizeHandles().forEach((handle) => {
-      const { x: handleX, y: handleY } = coords.convertToCanvas(
-        handle.x,
-        handle.y
+    const color = boxColor ?? this.getAccentColor(context.canvas);
+    drawItemFrame(context, coords, item, color, { halo: true });
+    if (isResizable) {
+      drawResizeHandles(
+        context,
+        coords,
+        item,
+        color,
+        this.host.getHoveredResizeHandle()
       );
-      const isHovered = handle.name === hoveredHandle;
-      const size = isHovered
-        ? RESIZE_HANDLE_SIZE + HANDLE_HOVER_GROWTH
-        : RESIZE_HANDLE_SIZE;
-      const left = Math.round(handleX - size / 2) + 0.5;
-      const top = Math.round(handleY - size / 2) + 0.5;
-
-      // The path outlives `restore()`, so it is built once and reused: filled
-      // with a shadow, then stroked without one.
-      roundedRectPath(context, left, top, size, size, HANDLE_RADIUS);
-
-      context.save();
-      context.shadowColor = "rgba(15, 23, 42, 0.25)";
-      context.shadowBlur = 4;
-      context.shadowOffsetY = 1;
-      context.fillStyle = isHovered ? color : HANDLE_FILL;
-      context.fill();
-      context.restore();
-
-      context.strokeStyle = color;
-      context.lineWidth = BOX_LINE_WIDTH;
-      context.stroke();
-    });
-    context.restore();
+    }
   }
 
   /**
@@ -274,7 +175,12 @@ export class CanvasRenderer {
       return;
     }
 
+    this.renderCount += 1;
+
     const { width, height } = canvas;
+    // Full clear every pass: because the whole surface is repainted from the
+    // current model/camera, zoom/pan/export rounds can never leave ghost pixels
+    // or stale handles behind.
     context.clearRect(0, 0, width, height);
 
     const coords = this.host.getCoordsContext();
@@ -299,22 +205,14 @@ export class CanvasRenderer {
       item.draw(drawingContext);
     });
 
-    // Draw the hover and selection boxes on top of the items. The hovered item
-    // gets a quieter version of the same box, and is skipped when it is also
-    // the selected one so the two never stack.
-    const accent = this.getAccentColor(canvas);
-    const selectedItem = this.host.getSelectedItem();
-    const hoveredItem = this.host.getHoveredItem();
-    if (hoveredItem && hoveredItem.getId() !== selectedItemId) {
-      this.drawBox(context, hoveredItem, { color: accent, alpha: HOVER_ALPHA });
-    }
-    if (selectedItem) {
-      this.drawBox(context, selectedItem, {
-        color: accent,
-        halo: true,
-        handles: selectedItem.isResizable(),
-      });
-    }
+    // Hover and selection chrome, using the shared mapping so the overlay is
+    // pixel-consistent with the items (and with the PNG export passes).
+    drawSelectionOverlays(context, coords, {
+      selectedItem: this.host.getSelectedItem(),
+      hoveredItem: this.host.getHoveredItem(),
+      hoveredResizeHandle: this.host.getHoveredResizeHandle(),
+      accent: this.getAccentColor(canvas),
+    });
 
     // Transient overlays (tool cursor, export marquee) on top of everything.
     this.host.drawOverlays(drawingContext, context, width, height);

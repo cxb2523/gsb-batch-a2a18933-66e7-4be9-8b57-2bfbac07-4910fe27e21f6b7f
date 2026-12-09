@@ -5,6 +5,10 @@ import { BoundingRect, DrawingContext, Point } from "../lib/types";
 import { rectsIntersect } from "../lib/geometry";
 import { drawDottedBackground } from "../lib/background";
 import {
+  drawSelectionOverlays,
+  resolveAccentColor,
+} from "../lib/selectionOverlay";
+import {
   downloadCanvasAsPng,
   CanvasPngExportOptions,
 } from "../lib/canvasExport";
@@ -19,6 +23,11 @@ export interface ExportHost {
   readonly dottedBackground: boolean;
   /** Export the on-screen canvas as-is (used as the empty-board fallback). */
   downloadCurrentCanvasAsPng(options?: CanvasPngExportOptions): void;
+  /** Current selection/hover chrome, reused so exports match the screen. */
+  getSelectedItem(): WhiteboardItem<WhiteboardItemType> | null;
+  getHoveredItem(): WhiteboardItem<WhiteboardItemType> | null;
+  getHoveredResizeHandle(): string | null;
+  getCanvasElement(): HTMLCanvasElement | undefined;
   draw(): void;
   requestUpdate(): void;
   setCursor(cursor: string): void;
@@ -34,8 +43,10 @@ const MAX_EXPORT_DIMENSION = 4096;
  *
  * Both full-view and area exports re-render the items (and the dotted
  * background) onto a detached canvas through a dedicated coordinate system, so
- * the result is independent of the current pan/zoom and never includes the
- * selection/hover boxes or tool overlays.
+ * the result is independent of the current pan/zoom. The current selection and
+ * hover frames plus the resize handles are painted through the same shared
+ * overlay mapping as the screen renderer, so the exported chrome is aligned
+ * with the exported shapes exactly as it is on screen.
  */
 export class ExportController {
   // Area-selection gesture state (canvas pixels).
@@ -321,6 +332,28 @@ export class ExportController {
         return;
       }
       item.draw(drawingContext);
+    });
+
+    // Paint the same selection/hover chrome as the screen, through this
+    // export's own coordinate mapping. Overlay items outside the exported
+    // region are omitted (their frames would be clipped anyway).
+    const overlayVisible = (
+      item: WhiteboardItem<WhiteboardItemType> | null
+    ): WhiteboardItem<WhiteboardItemType> | null => {
+      if (!item) {
+        return null;
+      }
+      const box = item.getBoundingBox();
+      if (box && !rectsIntersect(box, region)) {
+        return null;
+      }
+      return item;
+    };
+    drawSelectionOverlays(ctx, coords, {
+      selectedItem: overlayVisible(this.host.getSelectedItem()),
+      hoveredItem: overlayVisible(this.host.getHoveredItem()),
+      hoveredResizeHandle: this.host.getHoveredResizeHandle(),
+      accent: resolveAccentColor(this.host.getCanvasElement()),
     });
 
     return canvas;

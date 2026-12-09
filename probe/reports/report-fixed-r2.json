@@ -1,0 +1,1683 @@
+{
+  "label": "fixed-r2",
+  "url": "http://localhost:5179/app.html",
+  "at": "2026-12-09T03:17:56.729Z",
+  "summary": {
+    "total": 19,
+    "passed": 19,
+    "failed": 0
+  },
+  "results": [
+    {
+      "id": "A1",
+      "name": "zoom matrix: painted handle centers within 1px of model corners",
+      "ok": true,
+      "detail": "worst instrumented error 0.000px across 8 states",
+      "worstInstr": 0,
+      "rows": [
+        {
+          "label": "A1 zoom=2 pan=0",
+          "zoom": 2,
+          "pan": {
+            "x": 0,
+            "y": 0
+          },
+          "canvas": {
+            "width": 1280,
+            "height": 767,
+            "clientWidth": 1280,
+            "clientHeight": 767
+          },
+          "offset": {
+            "x": 640,
+            "y": 383.5
+          },
+          "instrErrors": [
+            {
+              "name": "point-1",
+              "error": 0,
+              "size": [
+                9,
+                9
+              ]
+            },
+            {
+              "name": "point-2",
+              "error": 0,
+              "size": [
+                9,
+                9
+              ]
+            }
+          ],
+          "maxInstrError": 0,
+          "pixelErrors": [
+            {
+              "onScreen": true,
+              "fullyVisible": true,
+              "white": 0.71,
+              "ring": 0.5,
+              "centroid": 1.39
+            },
+            {
+              "onScreen": true,
+              "fullyVisible": true,
+              "white": 0.71,
+              "ring": 1.8,
+              "centroid": 2.05
+            }
+          ],
+          "maxPixelError": 0.71,
+          "box": {
+            "tl": {
+              "x": 340,
+              "y": 183.5
+            },
+            "br": {
+              "x": 940,
+              "y": 583.5
+            },
+            "largeBox": [
+              {
+                "x": 336,
+                "y": 179.5,
+                "w": 608,
+                "h": 408
+              }
+            ]
+          }
+        },
+        {
+          "label": "zoom=1 pan=0",
+          "zoom": 1,
+          "pan": {
+            "x": 0,
+            "y": 0
+          },
+          "canvas": {
+            "width": 1280,
+            "height": 767,
+            "clientWidth": 1280,
+            "clientHeight": 767
+          },
+          "offset": {
+            "x": 640,
+            "y": 383.5
+          },
+          "instrErrors": [
+            {
+              "name": "point-1",
+              "error": 0,
+              "size": [
+                9,
+                9
+              ]
+            },
+            {
+              "name": "point-2",
+              "error": 0,
+              "size": [
+                9,
+                9
+              ]
+            }
+          ],
+          "maxInstrError": 0,
+          "pixelErrors": [
+            {
+              "onScreen": true,
+              "fullyVisible": true,
+              "white": 0.71,
+              "ring": 0.5,
+              "centroid": 1.39
+            },
+            {
+              "onScreen": true,
+              "fullyVisible": true,
+              "white": 0.71,
+              "ring": 1.8,
+              "centroid": 2.05
+            }
+          ],
+          "maxPixelError": 0.71,
+          "box": {
+            "tl": {
+              "x": 490,
+              "y": 283.5
+            },
+            "br": {
+              "x": 790,
+              "y": 483.5
+            },
+            "largeBox": [
+              {
+                "x": 486,
+                "y": 279.5,
+                "w": 308,
+                "h": 208
+              }
+            ]
+          }
+        },
+        {
+          "label": "zoom=0.5 pan=0",
+          "zoom": 0.5,
+          "pan": {
+            "x": 0,
+            "y": 0
+          },
+          "canvas": {
+            "width": 1280,
+            "height": 767,
+            "clientWidth": 1280,
+            "clientHeight": 767
+          },
+          "offset": {
+            "x": 640,
+            "y": 383.5
+          },
+          "instrErrors": [
+            {
+              "name": "point-1",
+              "error": 0,
+              "size": [
+                9,
+                9
+              ]
+            },
+            {
+              "name": "point-2",
+              "error": 0,
+              "size": [
+                9,
+                9
+              ]
+            }
+          ],
+          "maxInstrError": 0,
+          "pixelErrors": [
+            {
+              "onScreen": true,
+              "fullyVisible": true,
+              "white": 0.71,
+              "ring": 0.5,
+              "centroid": 1.44
+            },
+            {
+              "onScreen": true,
+              "fullyVisible": true,
+              "white": 0.71,
+              "ring": 1.12,
+              "centroid": 2.1
+            }
+          ],
+          "maxPixelError": 0.71,
+          "box": {
+            "tl": {
+              "x": 565,
+              "y": 333.5
+            },
+            "br": {
+              "x": 715,
+              "y": 433.5
+            },
+            "largeBox": [
+              {
+                "x": 561,
+                "y": 329.5,
+                "w": 158,
+                "h": 108
+              }
+            ]
+          }
+        },
+        {
+          "label": "zoom=0.25 pan=0",
+          "zoom": 0.25,
+          "pan": {
+            "x": 0,
+            "y": 0
+          },
+          "canvas": {
+            "width": 1280,
+            "height": 767,
+            "clientWidth": 1280,
+            "clientHeight": 767
+          },
+          "offset": {
+            "x": 640,
+            "y": 383.5
+          },
+          "instrErrors": [
+            {
+              "name": "point-1",
+              "error": 0,
+              "size": [
+                9,
+                9
+              ]
+            },
+            {
+              "name": "point-2",
+              "error": 0,
+              "size": [
+                9,
+                9
+              ]
+            }
+          ],
+          "maxInstrError": 0,
+          "pixelErrors": [
+            {
+              "onScreen": true,
+              "fullyVisible": true,
+              "white": 0.71,
+              "ring": 0.71,
+              "centroid": 0.22
+            },
+            {
+              "onScreen": true,
+              "fullyVisible": true,
+              "white": 0.71,
+              "ring": 0.71,
+              "centroid": 1.48
+            }
+          ],
+          "maxPixelError": 0.71,
+          "box": {
+            "tl": {
+              "x": 602.5,
+              "y": 358.5
+            },
+            "br": {
+              "x": 677.5,
+              "y": 408.5
+            },
+            "largeBox": []
+          }
+        },
+        {
+          "label": "zoom=3 pan=0 (corners near edges)",
+          "zoom": 3,
+          "pan": {
+            "x": 0,
+            "y": 0
+          },
+          "canvas": {
+            "width": 1280,
+            "height": 767,
+            "clientWidth": 1280,
+            "clientHeight": 767
+          },
+          "offset": {
+            "x": 640,
+            "y": 383.5
+          },
+          "instrErrors": [
+            {
+              "name": "point-1",
+              "error": 0,
+              "size": [
+                9,
+                9
+              ]
+            },
+            {
+              "name": "point-2",
+              "error": 0,
+              "size": [
+                9,
+                9
+              ]
+            }
+          ],
+          "maxInstrError": 0,
+          "pixelErrors": [
+            {
+              "onScreen": true,
+              "fullyVisible": true,
+              "white": 0.71,
+              "ring": 0.5,
+              "centroid": 1.44
+            },
+            {
+              "onScreen": true,
+              "fullyVisible": true,
+              "white": 0.71,
+              "ring": 1.12,
+              "centroid": 2.1
+            }
+          ],
+          "maxPixelError": 0.71,
+          "box": {
+            "tl": {
+              "x": 190,
+              "y": 83.5
+            },
+            "br": {
+              "x": 1090,
+              "y": 683.5
+            },
+            "largeBox": [
+              {
+                "x": 186,
+                "y": 79.5,
+                "w": 908,
+                "h": 608
+              }
+            ]
+          }
+        },
+        {
+          "label": "zoom=4 pan=0 (corners off-edge)",
+          "zoom": 4,
+          "pan": {
+            "x": 0,
+            "y": 0
+          },
+          "canvas": {
+            "width": 1280,
+            "height": 767,
+            "clientWidth": 1280,
+            "clientHeight": 767
+          },
+          "offset": {
+            "x": 640,
+            "y": 383.5
+          },
+          "instrErrors": [
+            {
+              "name": "point-1",
+              "error": 0,
+              "size": [
+                9,
+                9
+              ]
+            },
+            {
+              "name": "point-2",
+              "error": 0,
+              "size": [
+                9,
+                9
+              ]
+            }
+          ],
+          "maxInstrError": 0,
+          "pixelErrors": [
+            {
+              "onScreen": false,
+              "fullyVisible": false,
+              "white": null,
+              "ring": null,
+              "centroid": null
+            },
+            {
+              "onScreen": false,
+              "fullyVisible": false,
+              "white": null,
+              "ring": null,
+              "centroid": null
+            }
+          ],
+          "maxPixelError": null,
+          "box": {
+            "tl": {
+              "x": 40,
+              "y": -16.5
+            },
+            "br": {
+              "x": 1240,
+              "y": 783.5
+            },
+            "largeBox": [
+              {
+                "x": 36,
+                "y": -20.5,
+                "w": 1208,
+                "h": 808
+              }
+            ]
+          }
+        },
+        {
+          "label": "far pan values, item off-screen",
+          "zoom": 2,
+          "pan": {
+            "x": -3000,
+            "y": 2000
+          },
+          "canvas": {
+            "width": 1280,
+            "height": 767,
+            "clientWidth": 1280,
+            "clientHeight": 767
+          },
+          "offset": {
+            "x": 640,
+            "y": 383.5
+          },
+          "instrErrors": [
+            {
+              "name": "point-1",
+              "error": 0,
+              "size": [
+                9,
+                9
+              ]
+            },
+            {
+              "name": "point-2",
+              "error": 0,
+              "size": [
+                9,
+                9
+              ]
+            }
+          ],
+          "maxInstrError": 0,
+          "pixelErrors": [
+            {
+              "onScreen": false,
+              "fullyVisible": false,
+              "white": null,
+              "ring": null,
+              "centroid": null
+            },
+            {
+              "onScreen": false,
+              "fullyVisible": false,
+              "white": null,
+              "ring": null,
+              "centroid": null
+            }
+          ],
+          "maxPixelError": null,
+          "box": {
+            "tl": {
+              "x": -2660,
+              "y": 2183.5
+            },
+            "br": {
+              "x": -2060,
+              "y": 2583.5
+            },
+            "largeBox": [
+              {
+                "x": -2664,
+                "y": 2179.5,
+                "w": 608,
+                "h": 408
+              }
+            ]
+          }
+        },
+        {
+          "label": "very far fractional pan",
+          "zoom": 2.5,
+          "pan": {
+            "x": 12345.67,
+            "y": -9876.5
+          },
+          "canvas": {
+            "width": 1280,
+            "height": 767,
+            "clientWidth": 1280,
+            "clientHeight": 767
+          },
+          "offset": {
+            "x": 640,
+            "y": 383.5
+          },
+          "instrErrors": [
+            {
+              "name": "point-1",
+              "error": 0,
+              "size": [
+                9,
+                9
+              ]
+            },
+            {
+              "name": "point-2",
+              "error": 0,
+              "size": [
+                9,
+                9
+              ]
+            }
+          ],
+          "maxInstrError": 0,
+          "pixelErrors": [
+            {
+              "onScreen": false,
+              "fullyVisible": false,
+              "white": null,
+              "ring": null,
+              "centroid": null
+            },
+            {
+              "onScreen": false,
+              "fullyVisible": false,
+              "white": null,
+              "ring": null,
+              "centroid": null
+            }
+          ],
+          "maxPixelError": null,
+          "box": {
+            "tl": {
+              "x": 12610.67,
+              "y": -9743
+            },
+            "br": {
+              "x": 13360.67,
+              "y": -9243
+            },
+            "largeBox": [
+              {
+                "x": 12606.67,
+                "y": -9747,
+                "w": 758,
+                "h": 508
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "PIXEL",
+      "name": "on-screen raster handle centers within 1.5px of model corners",
+      "ok": true,
+      "detail": "worst pixel error 0.71px",
+      "worstPixel": 0.7071067811865476
+    },
+    {
+      "id": "A2",
+      "name": "pan (-3000,2000) with far-origin item: frame+handles stay aligned (<=1px)",
+      "ok": true,
+      "detail": "instr=0.000px pixel=0.71px",
+      "maxInstr": 0,
+      "maxPix": 0.7071067811865476
+    },
+    {
+      "id": "BOX",
+      "name": "selection frame is the exact padded mapped rect at every camera",
+      "ok": true,
+      "detail": "z=1 pan=0,0: edgeErr=0.000; z=2 pan=0,0: edgeErr=0.000; z=0.5 pan=0,0: edgeErr=0.000; z=2 pan=-3000,2000: edgeErr=0.000"
+    },
+    {
+      "id": "HOVER-point-1",
+      "name": "hovered handle grows symmetrically; center stays fixed on corner",
+      "ok": true,
+      "detail": "{\"handleName\":\"point-1\",\"idleSize\":[9,9],\"hoverSize\":[11,11],\"centerShift\":0,\"grew\":true,\"hoverError\":0}",
+      "handleName": "point-1",
+      "idleSize": [
+        9,
+        9
+      ],
+      "hoverSize": [
+        11,
+        11
+      ],
+      "centerShift": 0,
+      "grew": true,
+      "hoverError": 0
+    },
+    {
+      "id": "HOVER-point-2",
+      "name": "hovered handle grows symmetrically; center stays fixed on corner",
+      "ok": true,
+      "detail": "{\"handleName\":\"point-2\",\"idleSize\":[9,9],\"hoverSize\":[11,11],\"centerShift\":0,\"grew\":true,\"hoverError\":0}",
+      "handleName": "point-2",
+      "idleSize": [
+        9,
+        9
+      ],
+      "hoverSize": [
+        11,
+        11
+      ],
+      "centerShift": 0,
+      "grew": true,
+      "hoverError": 0
+    },
+    {
+      "id": "A4",
+      "name": "10 synchronous draw() requests coalesce into exactly one render (one clearRect)",
+      "ok": true,
+      "detail": "{\"clear\":1,\"rr\":3,\"renderCount\":41}",
+      "clear": 1,
+      "rr": 3,
+      "renderCount": 41
+    },
+    {
+      "id": "A4b",
+      "name": "a second same-frame burst still produces exactly one render",
+      "ok": true,
+      "detail": "clear=1"
+    },
+    {
+      "id": "A3",
+      "name": "current-view PNG handles match screen positions (<=1px raster)",
+      "ok": true,
+      "detail": "max raster error 0.71px",
+      "currentPix": [
+        {
+          "expected": {
+            "x": 340,
+            "y": 183.5
+          },
+          "onScreen": true,
+          "fullyVisible": true,
+          "whiteError": 0.7071067811865476,
+          "centroidError": 1.3871737170688894,
+          "ringError": 0.5,
+          "bestError": 0.5,
+          "whiteCentroid": {
+            "x": 339.5,
+            "y": 183,
+            "n": 42
+          },
+          "centroid": {
+            "x": 339.5822784810127,
+            "y": 184.8227848101266,
+            "n": 79
+          },
+          "ring": {
+            "x": 340,
+            "y": 184,
+            "score": 27
+          }
+        },
+        {
+          "expected": {
+            "x": 940,
+            "y": 583.5
+          },
+          "onScreen": true,
+          "fullyVisible": true,
+          "whiteError": 0.7071067811865476,
+          "centroidError": 2.0475973109597594,
+          "ringError": 1.8027756377319948,
+          "bestError": 0.7071067811865476,
+          "whiteCentroid": {
+            "x": 939.5,
+            "y": 583,
+            "n": 42
+          },
+          "centroid": {
+            "x": 939.5324675324675,
+            "y": 581.5064935064935,
+            "n": 77
+          },
+          "ring": {
+            "x": 939,
+            "y": 582,
+            "score": 27
+          }
+        }
+      ],
+      "dims": [
+        1280,
+        767
+      ]
+    },
+    {
+      "id": "A3-DL",
+      "name": "menu 'Current view' produces a valid PNG download",
+      "ok": true,
+      "detail": "{\"file\":\"whiteboard-2026-12-09T03-17-54.348Z.png\",\"bytes\":36759,\"isPng\":true}",
+      "file": "whiteboard-2026-12-09T03-17-54.348Z.png",
+      "bytes": 36759,
+      "isPng": true
+    },
+    {
+      "id": "EXPORT-full",
+      "name": "full export renders aligned selection box + handles",
+      "ok": true,
+      "detail": "{\"hasOverlay\":true,\"rrSmall\":2,\"rrLarge\":1,\"instrErrs\":[0,0],\"maxInstr\":0,\"pix\":[{\"white\":0.71,\"ring\":0},{\"white\":0.71,\"ring\":1.41}],\"maxPix\":0.71,\"dims\":{\"width\":696,\"height\":496}}",
+      "info": {
+        "kind": "full",
+        "canvas": {
+          "width": 696,
+          "height": 496
+        },
+        "region": {
+          "x": -174,
+          "y": -124,
+          "width": 348,
+          "height": 248
+        },
+        "scale": 2,
+        "handles": [
+          {
+            "name": "point-1",
+            "expected": {
+              "x": 48,
+              "y": 48
+            }
+          },
+          {
+            "name": "point-2",
+            "expected": {
+              "x": 648,
+              "y": 448
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "EXPORT-area",
+      "name": "area export renders aligned selection box + handles",
+      "ok": true,
+      "detail": "{\"hasOverlay\":true,\"rrSmall\":2,\"rrLarge\":1,\"instrErrs\":[0,0],\"maxInstr\":0,\"pix\":[{\"white\":0.71,\"ring\":0},{\"white\":0.71,\"ring\":1.41}],\"maxPix\":0.71,\"dims\":{\"width\":680,\"height\":480}}",
+      "info": {
+        "kind": "area",
+        "canvas": {
+          "width": 680,
+          "height": 480
+        },
+        "region": {
+          "x": -170,
+          "y": -120,
+          "width": 340,
+          "height": 240
+        },
+        "scale": 2,
+        "handles": [
+          {
+            "name": "point-1",
+            "expected": {
+              "x": 40,
+              "y": 40
+            }
+          },
+          {
+            "name": "point-2",
+            "expected": {
+              "x": 640,
+              "y": 440
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "A3-AREA-DL",
+      "name": "interactive selected-area gesture produces a valid PNG",
+      "ok": true,
+      "detail": "{\"file\":\"whiteboard-area-probe.png\",\"bytes\":17543,\"isPng\":true}",
+      "file": "whiteboard-area-probe.png",
+      "bytes": 17543,
+      "isPng": true
+    },
+    {
+      "id": "A5-ALIGN",
+      "name": "20 zoom/pan rounds: every round handle error <=1px",
+      "ok": true,
+      "detail": "worst round error 0.0000px",
+      "roundWorst": 0,
+      "rounds": [
+        {
+          "i": 0,
+          "zoom": 0.5,
+          "pan": [
+            -4500,
+            1000
+          ],
+          "err": 0,
+          "clear": 1,
+          "handles": 2,
+          "exportOk": true
+        },
+        {
+          "i": 1,
+          "zoom": 1,
+          "pan": [
+            -4229,
+            1197
+          ],
+          "err": 0,
+          "clear": 1,
+          "handles": 2,
+          "exportOk": true
+        },
+        {
+          "i": 2,
+          "zoom": 2,
+          "pan": [
+            -3958,
+            1394
+          ],
+          "err": 0,
+          "clear": 1,
+          "handles": 2,
+          "exportOk": true
+        },
+        {
+          "i": 3,
+          "zoom": 3,
+          "pan": [
+            -3687,
+            1591
+          ],
+          "err": 0,
+          "clear": 1,
+          "handles": 2,
+          "exportOk": true
+        },
+        {
+          "i": 4,
+          "zoom": 0.5,
+          "pan": [
+            -3416,
+            1788
+          ],
+          "err": 0,
+          "clear": 1,
+          "handles": 2,
+          "exportOk": true
+        },
+        {
+          "i": 5,
+          "zoom": 1,
+          "pan": [
+            -3145,
+            1985
+          ],
+          "err": 0,
+          "clear": 1,
+          "handles": 2,
+          "exportOk": true
+        },
+        {
+          "i": 6,
+          "zoom": 2,
+          "pan": [
+            -2874,
+            2182
+          ],
+          "err": 0,
+          "clear": 1,
+          "handles": 2,
+          "exportOk": true
+        },
+        {
+          "i": 7,
+          "zoom": 3,
+          "pan": [
+            -2603,
+            2379
+          ],
+          "err": 0,
+          "clear": 1,
+          "handles": 2,
+          "exportOk": true
+        },
+        {
+          "i": 8,
+          "zoom": 0.5,
+          "pan": [
+            -2332,
+            2576
+          ],
+          "err": 0,
+          "clear": 1,
+          "handles": 2,
+          "exportOk": true
+        },
+        {
+          "i": 9,
+          "zoom": 1,
+          "pan": [
+            -2061,
+            2773
+          ],
+          "err": 0,
+          "clear": 1,
+          "handles": 2,
+          "exportOk": true
+        },
+        {
+          "i": 10,
+          "zoom": 2,
+          "pan": [
+            -1790,
+            2970
+          ],
+          "err": 0,
+          "clear": 1,
+          "handles": 2,
+          "exportOk": true
+        },
+        {
+          "i": 11,
+          "zoom": 3,
+          "pan": [
+            -1519,
+            -833
+          ],
+          "err": 0,
+          "clear": 1,
+          "handles": 2,
+          "exportOk": true
+        },
+        {
+          "i": 12,
+          "zoom": 0.5,
+          "pan": [
+            -1248,
+            -636
+          ],
+          "err": 0,
+          "clear": 1,
+          "handles": 2,
+          "exportOk": true
+        },
+        {
+          "i": 13,
+          "zoom": 1,
+          "pan": [
+            -977,
+            -439
+          ],
+          "err": 0,
+          "clear": 1,
+          "handles": 2,
+          "exportOk": true
+        },
+        {
+          "i": 14,
+          "zoom": 2,
+          "pan": [
+            -706,
+            -242
+          ],
+          "err": 0,
+          "clear": 1,
+          "handles": 2,
+          "exportOk": true
+        },
+        {
+          "i": 15,
+          "zoom": 3,
+          "pan": [
+            -435,
+            -45
+          ],
+          "err": 0,
+          "clear": 1,
+          "handles": 2,
+          "exportOk": true
+        },
+        {
+          "i": 16,
+          "zoom": 0.5,
+          "pan": [
+            -164,
+            152
+          ],
+          "err": 0,
+          "clear": 1,
+          "handles": 2,
+          "exportOk": true
+        },
+        {
+          "i": 17,
+          "zoom": 1,
+          "pan": [
+            107,
+            349
+          ],
+          "err": 0,
+          "clear": 1,
+          "handles": 2,
+          "exportOk": true
+        },
+        {
+          "i": 18,
+          "zoom": 2,
+          "pan": [
+            378,
+            546
+          ],
+          "err": 0,
+          "clear": 1,
+          "handles": 2,
+          "exportOk": true
+        },
+        {
+          "i": 19,
+          "zoom": 3,
+          "pan": [
+            649,
+            743
+          ],
+          "err": 0,
+          "clear": 1,
+          "handles": 2,
+          "exportOk": true
+        }
+      ]
+    },
+    {
+      "id": "A5-COALESCE",
+      "name": "each round's single requested draw yields exactly 1 render and 2 handle rects",
+      "ok": true,
+      "detail": "clear count and handle-rect count stable across all 20 rounds",
+      "renderCountsStable": true
+    },
+    {
+      "id": "A5-COUNT",
+      "name": "renderer render counter grows only with actual passes (no per-round multiplication)",
+      "ok": true,
+      "detail": "renderCount 59 -> 83 (delta 24)",
+      "renderCount0": 59,
+      "renderCount1": 83
+    },
+    {
+      "id": "A5-MEM",
+      "name": "no unbounded canvas/DOM/heap growth across 20 rounds + exports",
+      "ok": true,
+      "detail": "domCanvas 1->1, canvasesCreated 6->10, heapGrowth 0MB",
+      "mem0": 12700000,
+      "mem1": 12700000,
+      "heapGrowthMB": 0,
+      "domCanvas0": 1,
+      "domCanvas1": 1,
+      "createdCanvas0": 6,
+      "createdCanvas1": 10
+    },
+    {
+      "id": "A5-RESIDUE",
+      "name": "re-rendering produces identical pixels (no ghosts/leftover handles)",
+      "ok": true,
+      "detail": "{\"before\":1344179943,\"afterFlush\":1344179943,\"afterRaf\":1344179943,\"same\":true}",
+      "before": 1344179943,
+      "afterFlush": 1344179943,
+      "afterRaf": 1344179943,
+      "same": true
+    },
+    {
+      "id": "NO-ERRORS",
+      "name": "no uncaught page/console errors during the whole probe",
+      "ok": true,
+      "detail": "",
+      "pageErrors": []
+    }
+  ],
+  "alignmentRows": [
+    {
+      "label": "A1 zoom=2 pan=0",
+      "zoom": 2,
+      "pan": {
+        "x": 0,
+        "y": 0
+      },
+      "canvas": {
+        "width": 1280,
+        "height": 767,
+        "clientWidth": 1280,
+        "clientHeight": 767
+      },
+      "offset": {
+        "x": 640,
+        "y": 383.5
+      },
+      "instrErrors": [
+        {
+          "name": "point-1",
+          "error": 0,
+          "size": [
+            9,
+            9
+          ]
+        },
+        {
+          "name": "point-2",
+          "error": 0,
+          "size": [
+            9,
+            9
+          ]
+        }
+      ],
+      "maxInstrError": 0,
+      "pixelErrors": [
+        {
+          "onScreen": true,
+          "fullyVisible": true,
+          "white": 0.71,
+          "ring": 0.5,
+          "centroid": 1.39
+        },
+        {
+          "onScreen": true,
+          "fullyVisible": true,
+          "white": 0.71,
+          "ring": 1.8,
+          "centroid": 2.05
+        }
+      ],
+      "maxPixelError": 0.71,
+      "box": {
+        "tl": {
+          "x": 340,
+          "y": 183.5
+        },
+        "br": {
+          "x": 940,
+          "y": 583.5
+        },
+        "largeBox": [
+          {
+            "x": 336,
+            "y": 179.5,
+            "w": 608,
+            "h": 408
+          }
+        ]
+      }
+    },
+    {
+      "label": "zoom=1 pan=0",
+      "zoom": 1,
+      "pan": {
+        "x": 0,
+        "y": 0
+      },
+      "canvas": {
+        "width": 1280,
+        "height": 767,
+        "clientWidth": 1280,
+        "clientHeight": 767
+      },
+      "offset": {
+        "x": 640,
+        "y": 383.5
+      },
+      "instrErrors": [
+        {
+          "name": "point-1",
+          "error": 0,
+          "size": [
+            9,
+            9
+          ]
+        },
+        {
+          "name": "point-2",
+          "error": 0,
+          "size": [
+            9,
+            9
+          ]
+        }
+      ],
+      "maxInstrError": 0,
+      "pixelErrors": [
+        {
+          "onScreen": true,
+          "fullyVisible": true,
+          "white": 0.71,
+          "ring": 0.5,
+          "centroid": 1.39
+        },
+        {
+          "onScreen": true,
+          "fullyVisible": true,
+          "white": 0.71,
+          "ring": 1.8,
+          "centroid": 2.05
+        }
+      ],
+      "maxPixelError": 0.71,
+      "box": {
+        "tl": {
+          "x": 490,
+          "y": 283.5
+        },
+        "br": {
+          "x": 790,
+          "y": 483.5
+        },
+        "largeBox": [
+          {
+            "x": 486,
+            "y": 279.5,
+            "w": 308,
+            "h": 208
+          }
+        ]
+      }
+    },
+    {
+      "label": "zoom=0.5 pan=0",
+      "zoom": 0.5,
+      "pan": {
+        "x": 0,
+        "y": 0
+      },
+      "canvas": {
+        "width": 1280,
+        "height": 767,
+        "clientWidth": 1280,
+        "clientHeight": 767
+      },
+      "offset": {
+        "x": 640,
+        "y": 383.5
+      },
+      "instrErrors": [
+        {
+          "name": "point-1",
+          "error": 0,
+          "size": [
+            9,
+            9
+          ]
+        },
+        {
+          "name": "point-2",
+          "error": 0,
+          "size": [
+            9,
+            9
+          ]
+        }
+      ],
+      "maxInstrError": 0,
+      "pixelErrors": [
+        {
+          "onScreen": true,
+          "fullyVisible": true,
+          "white": 0.71,
+          "ring": 0.5,
+          "centroid": 1.44
+        },
+        {
+          "onScreen": true,
+          "fullyVisible": true,
+          "white": 0.71,
+          "ring": 1.12,
+          "centroid": 2.1
+        }
+      ],
+      "maxPixelError": 0.71,
+      "box": {
+        "tl": {
+          "x": 565,
+          "y": 333.5
+        },
+        "br": {
+          "x": 715,
+          "y": 433.5
+        },
+        "largeBox": [
+          {
+            "x": 561,
+            "y": 329.5,
+            "w": 158,
+            "h": 108
+          }
+        ]
+      }
+    },
+    {
+      "label": "zoom=0.25 pan=0",
+      "zoom": 0.25,
+      "pan": {
+        "x": 0,
+        "y": 0
+      },
+      "canvas": {
+        "width": 1280,
+        "height": 767,
+        "clientWidth": 1280,
+        "clientHeight": 767
+      },
+      "offset": {
+        "x": 640,
+        "y": 383.5
+      },
+      "instrErrors": [
+        {
+          "name": "point-1",
+          "error": 0,
+          "size": [
+            9,
+            9
+          ]
+        },
+        {
+          "name": "point-2",
+          "error": 0,
+          "size": [
+            9,
+            9
+          ]
+        }
+      ],
+      "maxInstrError": 0,
+      "pixelErrors": [
+        {
+          "onScreen": true,
+          "fullyVisible": true,
+          "white": 0.71,
+          "ring": 0.71,
+          "centroid": 0.22
+        },
+        {
+          "onScreen": true,
+          "fullyVisible": true,
+          "white": 0.71,
+          "ring": 0.71,
+          "centroid": 1.48
+        }
+      ],
+      "maxPixelError": 0.71,
+      "box": {
+        "tl": {
+          "x": 602.5,
+          "y": 358.5
+        },
+        "br": {
+          "x": 677.5,
+          "y": 408.5
+        },
+        "largeBox": []
+      }
+    },
+    {
+      "label": "zoom=3 pan=0 (corners near edges)",
+      "zoom": 3,
+      "pan": {
+        "x": 0,
+        "y": 0
+      },
+      "canvas": {
+        "width": 1280,
+        "height": 767,
+        "clientWidth": 1280,
+        "clientHeight": 767
+      },
+      "offset": {
+        "x": 640,
+        "y": 383.5
+      },
+      "instrErrors": [
+        {
+          "name": "point-1",
+          "error": 0,
+          "size": [
+            9,
+            9
+          ]
+        },
+        {
+          "name": "point-2",
+          "error": 0,
+          "size": [
+            9,
+            9
+          ]
+        }
+      ],
+      "maxInstrError": 0,
+      "pixelErrors": [
+        {
+          "onScreen": true,
+          "fullyVisible": true,
+          "white": 0.71,
+          "ring": 0.5,
+          "centroid": 1.44
+        },
+        {
+          "onScreen": true,
+          "fullyVisible": true,
+          "white": 0.71,
+          "ring": 1.12,
+          "centroid": 2.1
+        }
+      ],
+      "maxPixelError": 0.71,
+      "box": {
+        "tl": {
+          "x": 190,
+          "y": 83.5
+        },
+        "br": {
+          "x": 1090,
+          "y": 683.5
+        },
+        "largeBox": [
+          {
+            "x": 186,
+            "y": 79.5,
+            "w": 908,
+            "h": 608
+          }
+        ]
+      }
+    },
+    {
+      "label": "zoom=4 pan=0 (corners off-edge)",
+      "zoom": 4,
+      "pan": {
+        "x": 0,
+        "y": 0
+      },
+      "canvas": {
+        "width": 1280,
+        "height": 767,
+        "clientWidth": 1280,
+        "clientHeight": 767
+      },
+      "offset": {
+        "x": 640,
+        "y": 383.5
+      },
+      "instrErrors": [
+        {
+          "name": "point-1",
+          "error": 0,
+          "size": [
+            9,
+            9
+          ]
+        },
+        {
+          "name": "point-2",
+          "error": 0,
+          "size": [
+            9,
+            9
+          ]
+        }
+      ],
+      "maxInstrError": 0,
+      "pixelErrors": [
+        {
+          "onScreen": false,
+          "fullyVisible": false,
+          "white": null,
+          "ring": null,
+          "centroid": null
+        },
+        {
+          "onScreen": false,
+          "fullyVisible": false,
+          "white": null,
+          "ring": null,
+          "centroid": null
+        }
+      ],
+      "maxPixelError": null,
+      "box": {
+        "tl": {
+          "x": 40,
+          "y": -16.5
+        },
+        "br": {
+          "x": 1240,
+          "y": 783.5
+        },
+        "largeBox": [
+          {
+            "x": 36,
+            "y": -20.5,
+            "w": 1208,
+            "h": 808
+          }
+        ]
+      }
+    },
+    {
+      "label": "far pan values, item off-screen",
+      "zoom": 2,
+      "pan": {
+        "x": -3000,
+        "y": 2000
+      },
+      "canvas": {
+        "width": 1280,
+        "height": 767,
+        "clientWidth": 1280,
+        "clientHeight": 767
+      },
+      "offset": {
+        "x": 640,
+        "y": 383.5
+      },
+      "instrErrors": [
+        {
+          "name": "point-1",
+          "error": 0,
+          "size": [
+            9,
+            9
+          ]
+        },
+        {
+          "name": "point-2",
+          "error": 0,
+          "size": [
+            9,
+            9
+          ]
+        }
+      ],
+      "maxInstrError": 0,
+      "pixelErrors": [
+        {
+          "onScreen": false,
+          "fullyVisible": false,
+          "white": null,
+          "ring": null,
+          "centroid": null
+        },
+        {
+          "onScreen": false,
+          "fullyVisible": false,
+          "white": null,
+          "ring": null,
+          "centroid": null
+        }
+      ],
+      "maxPixelError": null,
+      "box": {
+        "tl": {
+          "x": -2660,
+          "y": 2183.5
+        },
+        "br": {
+          "x": -2060,
+          "y": 2583.5
+        },
+        "largeBox": [
+          {
+            "x": -2664,
+            "y": 2179.5,
+            "w": 608,
+            "h": 408
+          }
+        ]
+      }
+    },
+    {
+      "label": "very far fractional pan",
+      "zoom": 2.5,
+      "pan": {
+        "x": 12345.67,
+        "y": -9876.5
+      },
+      "canvas": {
+        "width": 1280,
+        "height": 767,
+        "clientWidth": 1280,
+        "clientHeight": 767
+      },
+      "offset": {
+        "x": 640,
+        "y": 383.5
+      },
+      "instrErrors": [
+        {
+          "name": "point-1",
+          "error": 0,
+          "size": [
+            9,
+            9
+          ]
+        },
+        {
+          "name": "point-2",
+          "error": 0,
+          "size": [
+            9,
+            9
+          ]
+        }
+      ],
+      "maxInstrError": 0,
+      "pixelErrors": [
+        {
+          "onScreen": false,
+          "fullyVisible": false,
+          "white": null,
+          "ring": null,
+          "centroid": null
+        },
+        {
+          "onScreen": false,
+          "fullyVisible": false,
+          "white": null,
+          "ring": null,
+          "centroid": null
+        }
+      ],
+      "maxPixelError": null,
+      "box": {
+        "tl": {
+          "x": 12610.67,
+          "y": -9743
+        },
+        "br": {
+          "x": 13360.67,
+          "y": -9243
+        },
+        "largeBox": [
+          {
+            "x": 12606.67,
+            "y": -9747,
+            "w": 758,
+            "h": 508
+          }
+        ]
+      }
+    }
+  ]
+}

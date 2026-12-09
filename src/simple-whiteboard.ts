@@ -115,6 +115,11 @@ export class SimpleWhiteboard extends LitElement {
 
   private canvas?: HTMLCanvasElement;
 
+  // Keeps the canvas backing store (and the centered coordinate offset) in
+  // sync with its CSS box even when the size changes without a window resize
+  // (e.g. a panel or DevTools dock).
+  private resizeObserver?: ResizeObserver;
+
   // Pointer input: mouse/touch/wheel/pan/pinch. See `controllers/input.ts`.
   private readonly input = new PointerInputController(this);
 
@@ -164,6 +169,15 @@ export class SimpleWhiteboard extends LitElement {
       throw new Error("Canvas context not found");
     }
     this.handleResize();
+
+    // Observe the canvas CSS box so backing size / coordinate offset follow
+    // layout changes that do not trigger a window resize. The observer also
+    // fires once initially; handleResize is idempotent and only schedules a
+    // coalesced redraw, so that is harmless.
+    if (typeof ResizeObserver !== "undefined") {
+      this.resizeObserver = new ResizeObserver(() => this.handleResize());
+      this.resizeObserver.observe(this.canvas);
+    }
 
     // Establish the initial history baseline (usually an empty board).
     this.history.reset();
@@ -538,6 +552,9 @@ export class SimpleWhiteboard extends LitElement {
     document.removeEventListener("visibilitychange", this.onVisibilityChange);
     window.removeEventListener("resize", this.onResize);
     window.removeEventListener("keydown", this.onKeyDown);
+
+    this.resizeObserver?.disconnect();
+    this.resizeObserver = undefined;
 
     // The input controller (a ReactiveController) ends any in-progress pan and
     // removes its window listeners via `hostDisconnected`.
