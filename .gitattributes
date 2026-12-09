@@ -1,0 +1,3 @@
+# Linguist treats a dist/ folder as vendored and generated, which keeps it out of the language
+# stats. The three overrides below put the built .js back in, detected as JavaScript.
+dist/**/*.js linguist-vendored=false linguist-generated=false linguist-detectable=true linguist-language=JavaScript
