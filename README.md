@@ -28,7 +28,7 @@ This is a **visual fit, not a physics simulation**. It is a non-rotating (Schwar
 
 Open [`output/black_hole_live.html`](output/black_hole_live.html) in any browser with WebGL 2 and `EXT_color_buffer_float` (Chrome/Edge/Firefox desktop; most recent mobile browsers). Or use the hosted copy: **https://sayed1145.github.io/glsl-black-hole/**
 
-Space = pause/play · drag the timeline · change speed · pick 720 / 1080 / 1920 quality (1920 shows the finest ring and filament detail).
+Space = pause/play · drag the timeline · change speed · pick 720 / 960 / 1440 / 1920 quality (1920 shows the finest ring and filament detail).
 
 ### 2. Render / export from Python
 

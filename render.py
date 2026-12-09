@@ -13,7 +13,7 @@ VERT='''#version 330
 in vec2 in_pos;
 void main(){gl_Position=vec4(in_pos,0.0,1.0);}
 '''
-DEFAULT=dict(center=[0.5152,0.4529],tilt=0.2157,scale=27.50,inclination=0.072,inner=1.51)
+DEFAULT={'center':[0.5152,0.4529],'tilt':0.2157,'scale':27.50,'inclination':0.072,'inner':1.51}
 class Renderer:
     def __init__(self,size=960,params=None):
         self.size=size;self.params=DEFAULT| (params or {})

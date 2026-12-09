@@ -28,7 +28,7 @@
 
 用支持 WebGL 2 与 `EXT_color_buffer_float` 的浏览器打开 [`output/black_hole_live.html`](output/black_hole_live.html)，或直接访问托管版本：**https://sayed1145.github.io/glsl-black-hole/**
 
-空格 = 暂停/播放；可拖动时间轴、调速、选择 720 / 1080 / 1920 画质（1920 能看到更细的光环与流纹）。
+空格 = 暂停/播放；可拖动时间轴、调速、选择 720 / 960 / 1440 / 1920 画质（1920 能看到更细的光环与流纹）。
 
 ### 2. 从源码渲染 / 导出
 
