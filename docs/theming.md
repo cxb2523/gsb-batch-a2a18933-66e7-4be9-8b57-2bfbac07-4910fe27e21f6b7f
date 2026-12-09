@@ -55,8 +55,10 @@ const darkTheme = {
 new JHGrid({ container: '#grid', data: rows, theme: darkTheme });
 ```
 
-`theme` is read when the grid is created. To switch themes at runtime, `destroy()` the grid and build
-a new one with the other object (the [live demo](demo.md#themes) does exactly that).
+`theme` is read when the grid is created. A running grid switches theme in place with
+[`setTheme()`](#changing-the-theme-at-runtime-settheme--gettheme) — no rebuild, and the scroll
+position, selection and unsaved edits are all kept. (The destroy-and-rebuild pattern also works,
+but is no longer required.)
 
 ## Full Theme Reference
 

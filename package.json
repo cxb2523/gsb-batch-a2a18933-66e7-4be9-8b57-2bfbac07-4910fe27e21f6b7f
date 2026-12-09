@@ -31,6 +31,14 @@
   },
   "license": "SEE LICENSE IN LICENSE",
   "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test:unit": "node test/unit.mjs",
+    "test:browser": "node test/run-tests.mjs",
+    "test:smoke": "node test/demo-smoke.mjs && node test/iife-check.mjs",
+    "test": "node test/unit.mjs && node test/run-tests.mjs",
+    "demo": "node demo/server.mjs"
+  },
   "main": "./dist/jhgrid.esm.js",
   "module": "./dist/jhgrid.esm.js",
   "types": "./index.d.ts",

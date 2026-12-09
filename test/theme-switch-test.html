@@ -1,0 +1,134 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>JHGrid theme switch tests</title>
+<style> html,body{margin:0;height:100%} #grid{width:760px;height:420px;position:relative} </style>
+</head>
+<body>
+<div id="grid"></div>
+<script type="module">
+import { JHGrid, DEFAULT_THEME } from '/dist/jhgrid.esm.js';
+
+const DEPTS = ['Engineering', 'Sales', 'Marketing', 'Support', 'Design'];
+function makeRows(n) {
+  return Array.from({ length: n }, (_, i) => ({
+    id: i + 1,
+    name: `User ${i + 1}`,
+    email: `user${i + 1}@example.com`,
+    dept: DEPTS[i % DEPTS.length],
+    score: (i * 37) % 101,
+    active: i % 3 !== 0,
+  }));
+}
+
+const DARK = {
+  headerBg: '#1F2937', headerText: '#E5E7EB', headerBorder: '#374151',
+  rowEven: '#111827', rowOdd: '#0F172A', cellText: '#E5E7EB', cellBorder: '#1F2937',
+  scrollbarBg: '#111827', scrollbarThumb: '#4B5563', frozenBorder: '#4B5563',
+  selectionColor: '#60A5FA', selectionFill: 'rgba(96,165,250,0.15)',
+  selRowBg: 'rgba(96,165,250,0.18)',
+  overlayBg: '#1F2937', overlayBorder: '#374151', overlayText: '#F9FAFB',
+};
+
+let fetchCalls = 0;
+const ROWS = makeRows(20000);
+
+const grid = new JHGrid({
+  container: '#grid',
+  width: 760, height: 420,
+  showRowNumbers: true,
+  rowSelection: 'multi',
+  frozenCols: 1,
+  frozenColsRight: 1,
+  editableCols: '*',
+  columnDefs: [
+    { field: 'id', label: 'ID', width: 70, align: 'right' },
+    { field: 'name', label: 'Name', width: 140 },
+    { field: 'email', label: 'Email', width: 220 },
+    { field: 'dept', label: 'Dept', width: 120, type: 'dropdown', options: DEPTS },
+    { field: 'score', label: 'Score', width: 90, align: 'right' },
+    { field: 'active', label: 'Active', width: 90, type: 'checkbox' },
+  ],
+  fetchMeta: async () => ({ totalRows: ROWS.length, columns: Object.keys(ROWS[0]) }),
+  fetchData: async (page, size) => {
+    fetchCalls++;
+    await new Promise((r) => setTimeout(r, 30)); // simulate async chunk latency
+    return { rows: ROWS.slice(page * size, page * size + size) };
+  },
+});
+
+window.__test = { JHGrid, DEFAULT_THEME, DARK, grid, makeRows };
+
+// Helpers exposed to the CDP driver.
+window.__helpers = {
+  fetchCalls: () => fetchCalls,
+  paint: () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))),
+  sampleCanvas(cssX, cssY) {
+    // read a physical pixel at CSS coords (dpr-aware) from the main canvas
+    const c = grid.canvas;
+    const dpr = c.width / c.clientWidth;
+    const ctx = c.getContext('2d');
+    const px = Math.round(cssX * dpr), py = Math.round(cssY * dpr);
+    const d = ctx.getImageData(px, py, 1, 1).data;
+    return [d[0], d[1], d[2]];
+  },
+  sampleRegion(x0, y0, x1, y1) {
+    const c = grid.canvas;
+    const dpr = c.width / c.clientWidth;
+    const ctx = c.getContext('2d');
+    const img = ctx.getImageData(Math.round(x0 * dpr), Math.round(y0 * dpr),
+      Math.round((x1 - x0) * dpr), Math.round((y1 - y0) * dpr));
+    // histogram of distinct rgb triples
+    const counts = new Map();
+    for (let i = 0; i < img.data.length; i += 4) {
+      const key = img.data[i] + ',' + img.data[i + 1] + ',' + img.data[i + 2];
+      counts.set(key, (counts.get(key) || 0) + 1);
+    }
+    return [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6);
+  },
+  // Most common colour over a region (robust against text/gridline pixels).
+  modalColor(x0, y0, x1, y1) {
+    const c = grid.canvas;
+    const dpr = c.width / c.clientWidth;
+    const ctx = c.getContext('2d');
+    const img = ctx.getImageData(Math.round(x0 * dpr), Math.round(y0 * dpr),
+      Math.max(1, Math.round((x1 - x0) * dpr)), Math.max(1, Math.round((y1 - y0) * dpr)));
+    const counts = new Map();
+    for (let i = 0; i < img.data.length; i += 4) {
+      const key = img.data[i] + ',' + img.data[i + 1] + ',' + img.data[i + 2];
+      counts.set(key, (counts.get(key) || 0) + 1);
+    }
+    const top = [...counts.entries()].sort((a, b) => b[1] - a[1])[0];
+    return top ? top[0].split(',').map(Number) : null;
+  },
+  // The blank row-number gutter corner is pure header background (no text),
+  // so it is a reliable header-bg probe in any theme.
+  headerBgProbe() { return this.sampleCanvas(10, 15); },
+  rowBgModal() { return this.modalColor(160, 70, 240, 90); },
+  frozenBgModal() { return this.modalColor(58, 70, 110, 90); },
+  colorApprox(rgb, hex, tol = 14) {
+    const n = parseInt(hex.slice(1), 16);
+    const want = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+    return Math.abs(rgb[0] - want[0]) <= tol && Math.abs(rgb[1] - want[1]) <= tol
+      && Math.abs(rgb[2] - want[2]) <= tol;
+  },
+  cssVar(name) {
+    return getComputedStyle(grid.wrapper).getPropertyValue(name).trim();
+  },
+  domStats() {
+    return {
+      canvases: grid.wrapper.querySelectorAll('canvas').length,
+      styles: document.querySelectorAll('style#jhgrid-styles').length,
+      editors: grid.wrapper.querySelectorAll('.jhg-editor').length,
+      bodyOverlays: document.querySelectorAll('body > .jhg-overlay').length,
+      popups: document.querySelectorAll('.jhg-panel, .jhg-menu').length,
+    };
+  },
+  scrollBy(x, y) {
+    grid.scroller.wheel(x, y, false);
+  },
+  now: () => performance.now(),
+  rAF: () => new Promise((r) => requestAnimationFrame(r)),
+};
+await grid.ready();
+window.__ready = true;
+</script>
+</body></html>
