@@ -237,6 +237,9 @@ importers:
       '@babylonjs/lite':
         specifier: ^1.37.2
         version: 1.37.2(@webgpu/types@0.1.74)
+      '@onirenaud/node-webgl':
+        specifier: ^0.2.0
+        version: 0.2.0
       '@types/three':
         specifier: ^0.186.0
         version: 0.186.0

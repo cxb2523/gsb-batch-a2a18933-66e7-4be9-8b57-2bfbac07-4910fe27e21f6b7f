@@ -9,6 +9,7 @@
   "devDependencies": {
     "@babylonjs/core": "^9.33.1",
     "@babylonjs/lite": "^1.37.2",
+    "@onirenaud/node-webgl": "^0.2.0",
     "@types/three": "^0.186.0",
     "@webgpu/types": "^0.1.74",
     "three": "^0.186.1",
