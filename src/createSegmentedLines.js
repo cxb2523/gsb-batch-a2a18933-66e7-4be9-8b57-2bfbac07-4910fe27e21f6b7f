@@ -5,7 +5,7 @@ export default function createSegmentedLines(
 ) {
     instanceCounter++;
 
-    const { width, height, device, canvasFormat, mvpUniform} = drawContext;
+    const { device, canvasFormat, mvpUniform} = drawContext;
     const POINT_DIMENSIONS = 4;
     const POINTS_PER_LINE = POINT_DIMENSIONS * (SEGMENTS_PER_LINE + 1);
     const ATTRIBUTES_PER_LINE = 3;
@@ -13,6 +13,7 @@ export default function createSegmentedLines(
     // This array stores information about each line:
     //  0 - where is the "head" of the line in its segment's coordinates
     //  1 - how many segments are there in the line
+    //  2 - packed RGBA color
     const lineLifeCycleArrayByteLength = LINE_COUNT * ATTRIBUTES_PER_LINE * Uint32Array.BYTES_PER_ELEMENT;
 
     let visibleCount = LINE_COUNT; // by default, show them all
@@ -41,10 +42,20 @@ export default function createSegmentedLines(
         }]
     };
 
+    // The shared frame uniform packs the 4x4 MVP matrix (16 f32) followed by
+    // the current drawing-buffer resolution as vec2 (f32 at indices 16/17).
+    // Resolution is a uniform rather than a shader constant so a window resize
+    // updates screen-space line widths and the final clip reconstruction and
+    // trajectories keep the correct aspect ratio.
     const lineShaderModule = device.createShaderModule({
         label: `Line shader ${instanceCounter}`,
         code: `
-@group(0) @binding(0) var<uniform> modelViewProjection: mat4x4<f32>;
+struct SceneUniforms {
+    modelViewProjection: mat4x4<f32>,
+    resolution: vec2<f32>,
+};
+
+@group(0) @binding(0) var<uniform> scene: SceneUniforms;
 @group(0) @binding(1) var<storage> lineCoordinates: array<f32>;
 @group(0) @binding(2) var<storage> lineLifeCycle: array<u32>;
 
@@ -116,9 +127,9 @@ fn vertexMain(input: VertexInput) -> VertexOutput {
     var startPos = vec3(lineCoordinates[startIndex + 0], lineCoordinates[startIndex + 1], lineCoordinates[startIndex + 2]);
     var endPos = vec3(lineCoordinates[(endIndex + 0)], lineCoordinates[endIndex + 1], lineCoordinates[endIndex + 2]);
 
-    let clip0 = modelViewProjection * vec4(startPos, 1);
-    let clip1 = modelViewProjection * vec4(endPos, 1);
-    let resolution = vec2f(${width}, ${height});
+    let clip0 = scene.modelViewProjection * vec4(startPos, 1);
+    let clip1 = scene.modelViewProjection * vec4(endPos, 1);
+    let resolution = scene.resolution;
     let screen0 = resolution * (0.5 * clip0.xy/clip0.w + 0.5);
     let screen1 = resolution * (0.5 * clip1.xy/clip1.w + 0.5);
     let xBasis = normalize(screen1 - screen0);
@@ -128,12 +139,12 @@ fn vertexMain(input: VertexInput) -> VertexOutput {
     let pt1 = screen1 + width * input.pos.x * yBasis;
     let pt = mix(pt0, pt1, input.pos.y);
     let clip = mix(clip0, clip1, input.pos.y);
-    
+
     output.pos = vec4(clip.w * (2.0 * pt/resolution - 1.0), clip.z, clip.w);
     output.color = getColor(lineLifeCycle[lineIndex * ${ATTRIBUTES_PER_LINE} + 2]);
     return output;
 }
-// @location(0) indicates which colorAttachment (specified in 
+// @location(0) indicates which colorAttachment (specified in
 // beginRenderPass) to output to.
 @fragment
 fn fragmentMain(input: VertexOutput) -> @location(0) vec4f {
@@ -195,7 +206,9 @@ fn fragmentMain(input: VertexOutput) -> @location(0) vec4f {
     const lineLifeCycleStorage = device.createBuffer({
         label: `Line life cycle ${instanceCounter}`,
         size: lineLifeCycleArrayByteLength,
-        usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST,
+        // COPY_SRC allows CPU readback of the lifecycle state (runtime checks /
+        // debugging); STORAGE is used by the compute and vertex shaders.
+        usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST | GPUBufferUsage.COPY_SRC,
     });
     const lineLifeCycleArray = new Uint32Array(ATTRIBUTES_PER_LINE * LINE_COUNT);
     for (let i = 0; i < lineLifeCycleArray.length; i += ATTRIBUTES_PER_LINE) {
@@ -226,7 +239,7 @@ fn fragmentMain(input: VertexOutput) -> @location(0) vec4f {
     })
 
     return {
-        ATTRIBUTES_PER_LINE, 
+        ATTRIBUTES_PER_LINE,
         POINT_DIMENSIONS,
         POINTS_PER_LINE,
         LINE_COUNT,
@@ -235,11 +248,27 @@ fn fragmentMain(input: VertexOutput) -> @location(0) vec4f {
         lineLifeCycle: lineLifeCycleStorage,
         setVisibleCount: (count) => visibleCount = count,
         getVisibleCount: () => visibleCount,
+        // Clear every trajectory of the current field: zeroing head/length for
+        // all lines makes the renderer draw nothing and the compute pass (which
+        // only advances armed lines) leave the buffer untouched until new lines
+        // are emitted. Color slots are restored to the default hue so later
+        // emissions that do not rewrite color still render correctly.
+        resetLines,
         draw,
         dispose() {
+            try { vertexBuffer.destroy(); } catch (_) { /* noop */ }
             lineCoordinates.destroy();
             lineLifeCycleStorage.destroy();
         }
+    }
+
+    function resetLines() {
+        const resetState = new Uint32Array(ATTRIBUTES_PER_LINE * LINE_COUNT);
+        for (let i = 0; i < resetState.length; i += ATTRIBUTES_PER_LINE) {
+            resetState[i + 2] = defaultHueOffset;
+        }
+        device.queue.writeBuffer(lineLifeCycleStorage, 0, resetState);
+        visibleCount = 0;
     }
 
     function draw(pass) {

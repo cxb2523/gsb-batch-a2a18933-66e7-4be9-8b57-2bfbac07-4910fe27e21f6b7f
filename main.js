@@ -44,14 +44,25 @@ import('monaco-editor').then(monaco => {
 
   editorPanel.querySelector('button.save').addEventListener('click', (e) => {
     let field = editor.getValue();
-    document.querySelector('.field-errors').textContent = '';
+    const errorsEl = document.querySelector('.field-errors');
+    errorsEl.textContent = '';
 
-    currentScene?.updateField(field, (errors) => {
+    currentScene?.updateField(field, (errors, status) => {
       if (errors) {
-        document.querySelector('.field-errors').textContent = errors;
+        // Compilation failed: the scene kept running the previous field and
+        // its trajectories; keep the error message visible.
+        errorsEl.textContent = errors;
+        return;
+      }
+      if (status && status.superseded) {
+        // A newer save already won the race. This stale request must not update
+        // the remembered field or trigger regrowth.
         return;
       }
       sharedState.field = field;
+      // The old trajectories were cleared inside updateField; release a fresh
+      // streamline at the crosshair so the new field starts regrowing at once.
+      currentScene?.emitCrosshair?.();
     });
   });
 
